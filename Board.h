@@ -8,13 +8,14 @@ class Board
 public:
 	Board();
 	const std::string& ToString() const;
-	bool IsValidMove(const Position& pos) const;
-	std::string Move(Position pos1, Position pos2);
+	bool isValidMove(const Position& pos) const;
+	std::string move(Position pos1, Position pos2);
 	
 
 private:
 	ChessPiece* _board [8][8];
 	std::string _turn;
-	int _isCheck;
-
+	ChessPiece* _Bking;
+	ChessPiece* _Wking;
+	
 };
