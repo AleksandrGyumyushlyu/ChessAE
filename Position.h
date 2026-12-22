@@ -2,6 +2,13 @@
 
 class Position {
 private:
-	unsigned int number;
-	char letter;
+	unsigned int _letter; // Number that represents letter on a chess board
+	unsigned int _number;
+
+public:
+	Position(unsigned int letter, unsigned int number);
+	~Position() = default;
+	
+	unsigned int letter() const;
+	unsigned int number() const;
 };
