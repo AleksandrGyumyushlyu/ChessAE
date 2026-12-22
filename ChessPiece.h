@@ -2,10 +2,20 @@
 #include <string>
 #include "Position.h"
 
-class ChessPiece
-{
+class ChessPiece {
 private:
-	std::string name;
-	Position position;
+	std::string _name;
+	Position _position;
 
+public:
+	ChessPiece(const std::string& name, const Position& position);
+	virtual ~ChessPiece() = default;
+
+	const std::string& name() const;
+	std::string name();
+
+	const Position& position() const;
+	Position& position();
+	
+	virtual bool isValidMove(Position) const = 0;
 };
