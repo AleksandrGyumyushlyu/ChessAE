@@ -11,4 +11,7 @@ public:
 	
 	unsigned int letter() const;
 	unsigned int number() const;
+
+	bool operator==(const Position& other) const;
+	bool operator!=(const Position& other) const;
 };
