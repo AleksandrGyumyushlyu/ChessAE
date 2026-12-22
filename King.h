@@ -3,17 +3,16 @@
 #include "ChessPiece.h"
 #include "Position.h"
 
-class King : public ChessPiece
-{
-public:
-	King(std::string name, Position pos);
+class King : public ChessPiece {
+private:
+	bool _isCheck;
 
-	bool isValidMove(Position pos) const override;
+public:
+	King(const std::string& name, const Position& pos);
+
+	bool isValidMove(const Position& pos) const override;
 	
 	const bool& inCheck() const; //getter
 	bool& inCheck(); //setter
 
-
-private:
-	bool _isCheck;
 };

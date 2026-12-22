@@ -3,19 +3,20 @@
 #include "ChessPiece.h"
 #include "Position.h"
 
-class Board
-{
+class Board {
+private:
+	ChessPiece* _board[8][8]; // Board array
+
+	ChessPiece* _Bking; // Black king pointer
+	ChessPiece* _Wking; // White king pointer
+
+	bool _whitesTurn; // is white turn
 public:
 	Board();
-	const std::string& ToString() const;
-	bool isValidMove(const Position& pos) const;
-	std::string move(Position pos1, Position pos2);
-	
 
-private:
-	ChessPiece* _board [8][8];
-	std::string _turn;
-	ChessPiece* _Bking;
-	ChessPiece* _Wking;
+	bool isValidMove(const Position& pos) const;
+	std::string move(const Position& src, const Position& dst);
+
+	const std::string& ToString() const;
 	
 };

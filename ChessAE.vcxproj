@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{fde1cbd8-29de-4c38-bbde-34c5ab2c819b}</ProjectGuid>
+    <ProjectGuid>{2A870C74-F048-B752-D262-35453B329D26}</ProjectGuid>
     <RootNamespace>ChessAE</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>

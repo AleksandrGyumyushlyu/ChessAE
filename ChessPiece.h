@@ -18,5 +18,5 @@ public:
 	const Position& position() const;
 	Position& position();
 	
-	virtual bool isValidMove(Position pos) const = 0;
+	virtual bool isValidMove(const Position& pos) const = 0;
 };

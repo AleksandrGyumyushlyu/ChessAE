@@ -3,10 +3,9 @@
 #include "ChessPiece.h"
 #include "Position.h"
 
-class Bishop : virtual public ChessPiece
-{
+class Bishop : virtual public ChessPiece {
 public:
-	Bishop(std::string name, Position pos);
+	Bishop(const std::string& name, const Position& pos);
 
-	bool isValidMove(Position pos) const override;
+	bool isValidMove(const Position& pos) const override;
 };

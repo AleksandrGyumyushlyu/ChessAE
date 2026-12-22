@@ -6,8 +6,8 @@
 class Rook : virtual public ChessPiece
 {
 public:
-	Rook(std::string name, Position pos);
+	Rook(const std::string& name, const Position& pos);
 
-	bool isValidMove(Position pos) const override;
+	bool isValidMove(const Position& pos) const override;
 };
 
