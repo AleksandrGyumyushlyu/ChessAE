@@ -3,7 +3,7 @@
 #include "ChessPiece.h"
 #include "Position.h"
 
-class Rook : public ChessPiece
+class Rook : virtual public ChessPiece
 {
 public:
 	Rook(std::string name, Position pos);
