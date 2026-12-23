@@ -63,11 +63,11 @@ std::string Board::isValidMove(const Position& src, const Position& dst) const
 	{
 		return "2";
 	}
-	if (this->_whitesTurn && isupper(this->_board[dst.number()][dst.letter()]->name()[0]))
+	if (this->_whitesTurn && (this->_board[dst.number()][dst.letter()] != nullptr && isupper(this->_board[dst.number()][dst.letter()]->name()[0])))
 	{
 		return "3";
 	}
-	if (!this->_whitesTurn && (this->_board[dst.number()][dst.letter()]->name()[0] != '#' || !isupper(this->_board[dst.number()][dst.letter()]->name()[0])))
+	if (!this->_whitesTurn && (this->_board[dst.number()][dst.letter()] != nullptr && !isupper(this->_board[dst.number()][dst.letter()]->name()[0])))
 	{
 		return "3";
 	}
