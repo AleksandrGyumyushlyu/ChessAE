@@ -14,10 +14,11 @@ private:
 public:
 	Board();
 
-	std::string isValidMove(const Position& src, const Position& dst) const;
+	std::string isValidMove(const Position& src, const Position& dst);
 	bool isPathClear(const Position& src, const Position& dst) const;
+	bool isAttacked(const Position& pos, bool whiteTurn) const;
+	bool willCheckKing(const Position& src, const Position& dst, bool whiteKing);
 	std::string move(const Position& src, const Position& dst);
 
 	std::string ToString() const;
-	
 };

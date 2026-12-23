@@ -1,16 +1,22 @@
 #include "Board.h"
 #include <iostream>
 #include "ChessPiece.h"
+#include "Position.h"
 #include "Rook.h"
+#include "King.h"
 #include <cctype>
 
 Board::Board()
 {
 	//white pieces
-	this->_board[0][0] = new Rook("R", Position(0,0));
-	this->_board[0][7] = new Rook("R", Position(0,7));
+	this->_board[0][3] = new King("K", Position(0, 3));
+	this->_Wking = this->_board[0][3];
+	this->_board[0][0] = new Rook("R", Position(0, 0));
+	this->_board[0][7] = new Rook("R", Position(0, 7));
 
 	//black pieces
+	this->_board[7][3] = new King("k", Position(7, 3));
+	this->_Bking = this->_board[0][3];
 	this->_board[7][0] = new Rook("r", Position(7, 0));
 	this->_board[7][7] = new Rook("r", Position(7, 7));
 
@@ -38,7 +44,7 @@ std::string Board::ToString() const
 	return board;
 }
 
-std::string Board::isValidMove(const Position& src, const Position& dst) const
+std::string Board::isValidMove(const Position& src, const Position& dst)
 {
 	if (src.number() >= BOARD_LEN || src.letter() >= BOARD_LEN || dst.number() >= BOARD_LEN || dst.letter() >= BOARD_LEN)
 	{
@@ -75,6 +81,14 @@ std::string Board::isValidMove(const Position& src, const Position& dst) const
 	if (!this->isPathClear(src, dst))
 	{
 		return "6";
+	}
+	if (this->willCheckKing(src, dst, this->_whitesTurn))
+	{
+		return "4";
+	}
+	if (this->willCheckKing(src, dst, !this->_whitesTurn))
+	{
+		return "1";
 	}
 
 	return "0";
@@ -140,13 +154,72 @@ bool Board::isPathClear(const Position& src, const Position& dst) const
 	return true;
 }
 
+bool Board::isAttacked(const Position& pos, bool whiteTurn) const
+{
+	for (int i = 0; i < BOARD_LEN; i++)
+	{
+		for (int j = 0; j < BOARD_LEN; j++)
+		{
+			if (this->_board[i][j] != nullptr && this->_board[i][j]->isValidMove(pos)
+				&& this->isPathClear(Position(i, j) , pos)
+				&& whiteTurn == !isupper(this->_board[i][j]->name()[0]))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
+bool Board::willCheckKing(const Position& src, const Position& dst, bool whiteKingAttacked)
+{
+	ChessPiece* movedPiece = this->_board[src.number()][src.letter()];
+	ChessPiece* captured = this->_board[dst.number()][dst.letter()];
+
+	bool inCheck = false;
+
+	_board[dst.number()][dst.letter()] = movedPiece;
+	_board[src.number()][src.letter()] = nullptr;
+	movedPiece->position() = dst;
+
+	if (whiteKingAttacked)
+	{
+		inCheck = isAttacked(this->_Wking->position(), this->_whitesTurn);
+	}
+	else
+	{
+		inCheck = isAttacked(this->_Bking->position(), this->_whitesTurn);
+	}
+	
+	movedPiece->position() = src;
+	_board[src.number()][src.letter()] = movedPiece;
+	_board[dst.number()][dst.letter()] = captured;
+
+	return inCheck;
+}
+
 std::string Board::move(const Position& src, const Position& dst)
 {
-	if (this->isValidMove(src, dst) != "0")
+	std::string code = isValidMove(src, dst);
+
+	if (code == "0")
 	{
-		return isValidMove(src, dst);
+		this->_board[dst.number()][dst.letter()] = this->_board[src.number()][src.letter()];
+		this->_board[src.number()][src.letter()] = nullptr;
 	}
-	this->_board[dst.number()][dst.letter()] = this->_board[src.number()][src.letter()];
-	this->_board[src.number()][src.letter()] = nullptr;
+	else if (code == "1")
+	{
+		this->_board[dst.number()][dst.letter()] = this->_board[src.number()][src.letter()];
+		this->_board[src.number()][src.letter()] = nullptr;
+		if (this->_whitesTurn)
+		{
+			((King*)(this->_Bking))->inCheck() = true;
+		}
+	}
+	else
+	{
+		return code;
+	}
 	return "0";
 }
