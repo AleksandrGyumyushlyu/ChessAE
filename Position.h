@@ -6,7 +6,7 @@ private:
 	unsigned int _number;
 
 public:
-	Position(unsigned int letter, unsigned int number);
+	Position(unsigned int number, unsigned int letter);
 	~Position() = default;
 	
 	unsigned int letter() const;

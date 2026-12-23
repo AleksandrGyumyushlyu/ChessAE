@@ -1,6 +1,6 @@
 #include "Position.h"
 
-Position::Position(unsigned int letter, unsigned int number) : _letter(letter), _number(number) { }
+Position::Position(unsigned int number, unsigned int letter) : _number(number) , _letter(letter)  { }
 
 unsigned int Position::letter() const
 {

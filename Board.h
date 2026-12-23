@@ -14,9 +14,9 @@ private:
 public:
 	Board();
 
-	bool isValidMove(const Position& pos) const;
+	std::string isValidMove(const Position& src, const Position& dst) const;
 	std::string move(const Position& src, const Position& dst);
 
-	const std::string& ToString() const;
+	std::string ToString() const;
 	
 };
