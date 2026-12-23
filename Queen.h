@@ -8,7 +8,7 @@
 class Queen : public Rook, public Bishop
 {
 public:
-	Queen(const std::string& name, const Position& pos);
+	Queen(const std::string& name, const Position& dst);
 
-	bool isValidMove(const Position& pos) const override;
+	bool isValidMove(const Position& dst) const override;
 };
