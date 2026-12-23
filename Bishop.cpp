@@ -7,17 +7,14 @@ Bishop::Bishop(const std::string& name, const Position& dst)
 
 bool Bishop::isValidMove(const Position& dst) const 
 {
-	if ((this->position().number() + 1) - (this->position().number() + 1) == (dst.number() + 1) - (dst.letter() + 1))
+	int dx = this->position().letter() - dst.letter();
+	dx = abs(dx);
+	int dy = this->position().number() - dst.number();
+	dy = abs(dy);
+
+	if (dx == dy && dx != 0)
 	{
 		return true;
-	}
-	if ((this->position().number() + 1 == dst.number()) && (this->position().letter() - 1 == dst.letter()))
-	{
-		return true;
-	}
-	if ((this->position().number() - 1 == dst.number()) && (this->position().letter() + 1 == dst.letter()))
-	{
-		return true;
-	}
+	}	
 	return false;
 }

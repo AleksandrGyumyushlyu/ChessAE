@@ -6,7 +6,7 @@
 class Knight : public ChessPiece
 {
 public:
-	Knight(const std::string& name, const Position& pos);
+	Knight(const std::string& name, const Position& dst);
 
-	bool isValidMove(const Position& pos) const override;
+	bool isValidMove(const Position& dst) const override;
 };
