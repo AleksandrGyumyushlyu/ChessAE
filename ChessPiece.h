@@ -2,6 +2,7 @@
 #include <string>
 #include "Position.h"
 
+#define BOARD_LEN 8
 
 class ChessPiece {
 private:
