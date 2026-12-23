@@ -5,7 +5,7 @@
 
 class Bishop : virtual public ChessPiece {
 public:
-	Bishop(const std::string& name, const Position& pos);
+	Bishop(const std::string& name, const Position& dst);
 
-	bool isValidMove(const Position& pos) const override;
+	bool isValidMove(const Position& dst) const override;
 };
