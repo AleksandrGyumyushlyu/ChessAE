@@ -16,11 +16,25 @@ Board::Board()
 
 	//black pieces
 	this->_board[7][3] = new King("k", Position(7, 3));
-	this->_Bking = this->_board[0][3];
+	this->_Bking = this->_board[7][3];
 	this->_board[7][0] = new Rook("r", Position(7, 0));
 	this->_board[7][7] = new Rook("r", Position(7, 7));
 
 	this->_whitesTurn = true;
+}
+
+Board::~Board()
+{
+	for (int i = 0; i < BOARD_LEN; i++)
+	{
+		for (int j = 0; j < BOARD_LEN; j++)
+		{
+			if (this->_board[i][j] != nullptr)
+			{
+				delete this->_board[i][j];
+			}
+		}
+	}
 }
 
 std::string Board::ToString() const
@@ -205,21 +219,26 @@ std::string Board::move(const Position& src, const Position& dst)
 
 	if (code == "0")
 	{
+		delete this->_board[dst.number()][dst.letter()];
 		this->_board[dst.number()][dst.letter()] = this->_board[src.number()][src.letter()];
 		this->_board[src.number()][src.letter()] = nullptr;
+		this->_board[dst.number()][dst.letter()]->position() = dst;
+
+		this->_whitesTurn = !this->_whitesTurn;
 	}
-	else if (code == "1")
+
+	if (code == "1")
 	{
-		this->_board[dst.number()][dst.letter()] = this->_board[src.number()][src.letter()];
-		this->_board[src.number()][src.letter()] = nullptr;
 		if (this->_whitesTurn)
 		{
 			((King*)(this->_Bking))->inCheck() = true;
 		}
+		else
+		{
+			((King*)(this->_Wking))->inCheck() = true;
+		}
+		this->_whitesTurn = !this->_whitesTurn;
 	}
-	else
-	{
-		return code;
-	}
-	return "0";
+
+	return code;
 }
