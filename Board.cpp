@@ -1,11 +1,8 @@
 #include "Board.h"
 #include <iostream>
+#include "ChessPiece.h"
 #include "Rook.h"
 #include <cctype>
-
-
-#define ROWS 8
-#define COLS 8
 
 Board::Board()
 {
@@ -24,9 +21,9 @@ std::string Board::ToString() const
 {
 	std::string board = "";
 
-	for (int i = 0; i < ROWS; i++)
+	for (int i = 0; i < BOARD_LEN; i++)
 	{
-		for (int j = 0; j < COLS; j++)
+		for (int j = 0; j < BOARD_LEN; j++)
 		{
 			if (this->_board[i][j] == nullptr)
 			{
@@ -43,13 +40,13 @@ std::string Board::ToString() const
 
 std::string Board::isValidMove(const Position& src, const Position& dst) const
 {
-	if (!isalpha(this->_board[src.number()][src.letter()]->name()[0]))
-	{
-		return "2";
-	}
-	if (src.number() >= ROWS || src.letter() >= COLS || dst.number() >= ROWS || dst.letter() >= COLS)
+	if (src.number() >= BOARD_LEN || src.letter() >= BOARD_LEN || dst.number() >= BOARD_LEN || dst.letter() >= BOARD_LEN)
 	{
 		return "5";
+	}
+	if (this->_board[src.number()][src.letter()] == nullptr)
+	{
+		return "2";
 	}
 	if (src == dst)
 	{
@@ -75,9 +72,72 @@ std::string Board::isValidMove(const Position& src, const Position& dst) const
 	{
 		return "6";
 	}
-	
-	
+	if (!this->isPathClear(src, dst))
+	{
+		return "6";
+	}
+
 	return "0";
+}
+
+bool Board::isPathClear(const Position& src, const Position& dst) const
+{
+	unsigned int num = src.number();
+	unsigned int letter = src.letter();
+
+	int numStep = (int)dst.number() - (int)src.number();
+	int letterStep = (int)dst.letter() - (int)src.letter();
+
+	if (_board[src.number()][src.letter()] != nullptr)
+	{
+		if (_board[src.number()][src.letter()]->name() == "N" || _board[src.number()][src.letter()]->name() == "n")
+		{
+			return true;
+		}
+	}
+
+	if (numStep < 0)
+	{
+		numStep = -1;
+	}
+	else if (numStep > 0)
+	{
+		numStep = 1;
+	}
+	else
+	{
+		numStep = 0;
+	}
+
+	if (letterStep < 0)
+
+	{
+		letterStep = -1;
+	}
+	else if (letterStep > 0)
+	{
+		letterStep = 1;
+	}
+	else
+	{
+		letterStep = 0;
+	}
+
+	num += numStep;
+	letter += letterStep;
+
+	while (num != dst.number() || letter != dst.letter())
+	{
+		if (_board[num][letter] != nullptr)
+		{
+			return false;
+		}
+
+		num += numStep;
+		letter += letterStep;
+	}
+
+	return true;
 }
 
 std::string Board::move(const Position& src, const Position& dst)

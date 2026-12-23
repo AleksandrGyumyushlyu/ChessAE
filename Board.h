@@ -15,6 +15,7 @@ public:
 	Board();
 
 	std::string isValidMove(const Position& src, const Position& dst) const;
+	bool isPathClear(const Position& src, const Position& dst) const;
 	std::string move(const Position& src, const Position& dst);
 
 	std::string ToString() const;
