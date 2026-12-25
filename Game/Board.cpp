@@ -3,6 +3,7 @@
 #include "ChessPiece.h"
 #include "Position.h"
 #include "Rook.h"
+#include "Pawn.h"
 #include "King.h"
 #include <cctype>
 
@@ -13,12 +14,20 @@ Board::Board() : _whitesTurn(true), _board{}
 	this->_Wking = this->_board[0][3];
 	this->_board[0][0] = new Rook("R", Position(0, 0));
 	this->_board[0][7] = new Rook("R", Position(0, 7));
+	for (int i = 0; i < BOARD_LEN; i++)
+	{
+		this->_board[1][i] = new Pawn("P", Position(1, i));
+	}
 
 	//black pieces
 	this->_board[7][3] = new King("k", Position(7, 3));
 	this->_Bking = this->_board[7][3];
 	this->_board[7][0] = new Rook("r", Position(7, 0));
 	this->_board[7][7] = new Rook("r", Position(7, 7));
+	for (int i = 0; i < BOARD_LEN; i++)
+	{
+		this->_board[6][i] = new Pawn("p", Position(6, i));
+	}
 }
 
 Board::~Board()
@@ -99,6 +108,23 @@ std::string Board::isValidMove(const Position& src, const Position& dst)
 	{
 		return "6";
 	}
+	if (std::tolower(this->_board[src.number()][src.letter()]->name()[0]) == 'p')
+	{
+		if (this->_board[dst.number()][dst.letter()] != nullptr)
+		{
+			if (!this->canPawnCapture(src, dst))
+			{
+				return "6";
+			}
+		}
+		else
+		{
+			if (!this->canPawnMove(src, dst))
+			{
+				return "6";
+			}
+		}
+	}
 	if (this->willCheckKing(src, dst, this->_whitesTurn))
 	{
 		return "4";
@@ -119,9 +145,9 @@ bool Board::isPathClear(const Position& src, const Position& dst) const
 	int numStep = (int)dst.number() - (int)src.number();
 	int letterStep = (int)dst.letter() - (int)src.letter();
 
-	if (_board[src.number()][src.letter()] != nullptr)
+	if (this->_board[src.number()][src.letter()] != nullptr)
 	{
-		if (_board[src.number()][src.letter()]->name() == "N" || _board[src.number()][src.letter()]->name() == "n")
+		if (std::tolower(this->_board[src.number()][src.letter()]->name()[0]) == 'n')
 		{
 			return true;
 		}
@@ -171,18 +197,58 @@ bool Board::isPathClear(const Position& src, const Position& dst) const
 	return true;
 }
 
+bool Board::canPawnCapture(const Position& src, const Position& dst) const
+{
+	ChessPiece* srcP = this->_board[src.number()][src.letter()];
+	if (srcP->isValidMove(dst))
+	{
+		if (srcP->name() == "P")
+		{
+			return Position(srcP->position().number() + 1, srcP->position().letter()) != dst;
+		}
+		else if (srcP->name() == "p")
+		{
+			return Position(srcP->position().number() - 1, srcP->position().letter()) != dst;
+		}
+	}
+	return false;
+}
+
+bool Board::canPawnMove(const Position& src, const Position& dst) const
+{
+	ChessPiece* srcP = this->_board[src.number()][src.letter()];
+	if (srcP->isValidMove(dst))
+	{
+		return srcP->position().letter() == dst.letter();
+	}
+	return false;
+}
+
 bool Board::isAttacked(const Position& pos) const
 {
+	ChessPiece* piece = nullptr;
+
 	for (int i = 0; i < BOARD_LEN; i++)
 	{
 		for (int j = 0; j < BOARD_LEN; j++)
 		{
-			if (this->_board[i][j] != nullptr && this->_board[i][j]->isValidMove(pos)
-				&& this->isPathClear(Position(i, j) , pos)
-				&& (isupper(this->_board[pos.number()][pos.letter()]->name()[0]) != isupper(this->_board[i][j]->name()[0]))
-				)
+			if (this->_board[i][j] != nullptr)
 			{
-				return true;
+				piece = this->_board[i][j];
+				if (piece->isValidMove(pos)
+					&& this->isPathClear(Position(i, j), pos)
+					&& (isupper(this->_board[pos.number()][pos.letter()]->name()[0]) != isupper(piece->name()[0]))
+					)
+				{
+					if (piece->name() == "P" || piece->name() == "p")
+					{
+						return this->canPawnCapture(piece->position(), pos);
+					}
+					else
+					{
+						return true;
+					}
+				}
 			}
 		}
 	}
@@ -229,6 +295,11 @@ std::string Board::move(const Position& src, const Position& dst)
 		this->_board[dst.number()][dst.letter()]->position() = dst;
 		this->_whitesTurn = !this->_whitesTurn;
 
+		if (this->_board[dst.number()][dst.letter()]->name() == "p" || this->_board[dst.number()][dst.letter()]->name() == "P")
+		{
+			((Pawn*)(this->_board[dst.number()][dst.letter()]))->wasMoved() = true;
+		}
+
 		if (code == "1")
 		{
 			if (this->_whitesTurn)
@@ -241,7 +312,6 @@ std::string Board::move(const Position& src, const Position& dst)
 			}
 		}
 	}
-
 
 	return code;
 }

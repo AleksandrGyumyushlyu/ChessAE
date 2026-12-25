@@ -16,6 +16,8 @@ public:
 	~Board();
 
 	bool isPathClear(const Position& src, const Position& dst) const;
+	bool canPawnCapture(const Position& src, const Position& dst) const;
+	bool canPawnMove(const Position& src, const Position& dst) const;
 	bool isAttacked(const Position& pos) const;
 	bool willCheckKing(const Position& src, const Position& dst, bool whiteKing);
 
