@@ -5,25 +5,38 @@
 #include "Rook.h"
 #include "Pawn.h"
 #include "King.h"
+#include "Knight.h"
+#include "Bishop.h"
+#include "Queen.h"
 #include <cctype>
 
 Board::Board() : _whitesTurn(true), _board{}
 {
 	//white pieces
-	this->_board[0][3] = new King("K", Position(0, 3));
-	this->_Wking = this->_board[0][3];
+	this->_board[0][4] = new King("K", Position(0, 4));
+	this->_Wking = this->_board[0][4];
+	this->_board[0][3] = new Queen("Q", Position(0, 3));
 	this->_board[0][0] = new Rook("R", Position(0, 0));
 	this->_board[0][7] = new Rook("R", Position(0, 7));
+	this->_board[0][1] = new Knight("N", Position(0, 1));
+	this->_board[0][6] = new Knight("N", Position(0, 6));
+	this->_board[0][2] = new Bishop("B", Position(0, 2));
+	this->_board[0][5] = new Bishop("B", Position(0, 5));
 	for (int i = 0; i < BOARD_LEN; i++)
 	{
 		this->_board[1][i] = new Pawn("P", Position(1, i));
 	}
 
 	//black pieces
-	this->_board[7][3] = new King("k", Position(7, 3));
-	this->_Bking = this->_board[7][3];
+	this->_board[7][4] = new King("k", Position(7, 4));
+	this->_Bking = this->_board[7][4];
+	this->_board[7][3] = new Queen("q", Position(7, 3));
 	this->_board[7][0] = new Rook("r", Position(7, 0));
 	this->_board[7][7] = new Rook("r", Position(7, 7));
+	this->_board[7][1] = new Knight("n", Position(7, 1));
+	this->_board[7][6] = new Knight("n", Position(7, 6));
+	this->_board[7][2] = new Bishop("b", Position(7, 2));
+	this->_board[7][5] = new Bishop("b", Position(7, 5));
 	for (int i = 0; i < BOARD_LEN; i++)
 	{
 		this->_board[6][i] = new Pawn("p", Position(6, i));
