@@ -18,6 +18,33 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Game\Bishop.h" />
+    <ClInclude Include="Game\Board.h" />
+    <ClInclude Include="Game\ChessPiece.h" />
+    <ClInclude Include="Game\King.h" />
+    <ClInclude Include="Game\Knight.h" />
+    <ClInclude Include="Game\Pawn.h" />
+    <ClInclude Include="Game\Pipe.h" />
+    <ClInclude Include="Game\Position.h" />
+    <ClInclude Include="Game\Queen.h" />
+    <ClInclude Include="Game\Rook.h" />
+    <ClInclude Include="Game\stdafx.h" />
+    <ClInclude Include="Game\targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Game\Bishop.cpp" />
+    <ClCompile Include="Game\Board.cpp" />
+    <ClCompile Include="Game\ChessPiece.cpp" />
+    <ClCompile Include="Game\King.cpp" />
+    <ClCompile Include="Game\Knight.cpp" />
+    <ClCompile Include="Game\Pawn.cpp" />
+    <ClCompile Include="Game\Position.cpp" />
+    <ClCompile Include="Game\Queen.cpp" />
+    <ClCompile Include="Game\Rook.cpp" />
+    <ClCompile Include="Game\Source.cpp" />
+    <ClCompile Include="Game\stdafx.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -138,28 +165,6 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClInclude Include="Bishop.h" />
-    <ClInclude Include="Board.h" />
-    <ClInclude Include="ChessPiece.h" />
-    <ClInclude Include="King.h" />
-    <ClInclude Include="Knight.h" />
-    <ClInclude Include="Pawn.h" />
-    <ClInclude Include="Position.h" />
-    <ClInclude Include="Queen.h" />
-    <ClInclude Include="Rook.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="Bishop.cpp" />
-    <ClCompile Include="Board.cpp" />
-    <ClCompile Include="ChessPiece.cpp" />
-    <ClCompile Include="King.cpp" />
-    <ClCompile Include="Knight.cpp" />
-    <ClCompile Include="Pawn.cpp" />
-    <ClCompile Include="Position.cpp" />
-    <ClCompile Include="Queen.cpp" />
-    <ClCompile Include="Rook.cpp" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
