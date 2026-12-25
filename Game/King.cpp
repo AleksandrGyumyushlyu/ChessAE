@@ -14,7 +14,7 @@ bool King::isValidMove(const Position &dst) const
 		return false;
 	}
 
-	return std::abs((int)this->position().number() - (int)dst.number()) <= 1 || std::abs((int)this->position().letter() - (int)dst.letter()) <= 1;
+	return std::abs((int)this->position().number() - (int)dst.number()) <= 1 && std::abs((int)this->position().letter() - (int)dst.letter()) <= 1;
 }
 
 const bool& King::inCheck() const // getter

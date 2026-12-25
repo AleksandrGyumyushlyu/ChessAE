@@ -6,7 +6,7 @@
 #include "King.h"
 #include <cctype>
 
-Board::Board()
+Board::Board() : _whitesTurn(true), _board{}
 {
 	//white pieces
 	this->_board[0][3] = new King("K", Position(0, 3));
@@ -19,8 +19,6 @@ Board::Board()
 	this->_Bking = this->_board[7][3];
 	this->_board[7][0] = new Rook("r", Position(7, 0));
 	this->_board[7][7] = new Rook("r", Position(7, 7));
-
-	this->_whitesTurn = true;
 }
 
 Board::~Board()
@@ -49,12 +47,17 @@ std::string Board::ToString() const
 			{
 				board += "#";
 			}
+			else if (isupper(this->_board[i][j]->name()[0]))
+			{	
+				board += std::tolower(this->_board[i][j]->name()[0]);
+			}
 			else
 			{
-				board = board + this->_board[i][j]->name();
+				board += std::toupper(this->_board[i][j]->name()[0]);
 			}
 		}
 	}
+	board += (this->_whitesTurn) ? "0" : "1";
 	return board;
 }
 
@@ -110,8 +113,8 @@ std::string Board::isValidMove(const Position& src, const Position& dst)
 
 bool Board::isPathClear(const Position& src, const Position& dst) const
 {
-	unsigned int num = src.number();
-	unsigned int letter = src.letter();
+	int num = src.number();
+	int letter = src.letter();
 
 	int numStep = (int)dst.number() - (int)src.number();
 	int letterStep = (int)dst.letter() - (int)src.letter();
@@ -168,7 +171,7 @@ bool Board::isPathClear(const Position& src, const Position& dst) const
 	return true;
 }
 
-bool Board::isAttacked(const Position& pos, bool whiteTurn) const
+bool Board::isAttacked(const Position& pos) const
 {
 	for (int i = 0; i < BOARD_LEN; i++)
 	{
@@ -176,7 +179,8 @@ bool Board::isAttacked(const Position& pos, bool whiteTurn) const
 		{
 			if (this->_board[i][j] != nullptr && this->_board[i][j]->isValidMove(pos)
 				&& this->isPathClear(Position(i, j) , pos)
-				&& whiteTurn == !isupper(this->_board[i][j]->name()[0]))
+				&& (isupper(this->_board[pos.number()][pos.letter()]->name()[0]) != isupper(this->_board[i][j]->name()[0]))
+				)
 			{
 				return true;
 			}
@@ -199,11 +203,11 @@ bool Board::willCheckKing(const Position& src, const Position& dst, bool whiteKi
 
 	if (whiteKingAttacked)
 	{
-		inCheck = isAttacked(this->_Wking->position(), this->_whitesTurn);
+		inCheck = isAttacked(this->_Wking->position());
 	}
 	else
 	{
-		inCheck = isAttacked(this->_Bking->position(), this->_whitesTurn);
+		inCheck = isAttacked(this->_Bking->position());
 	}
 	
 	movedPiece->position() = src;
@@ -217,28 +221,45 @@ std::string Board::move(const Position& src, const Position& dst)
 {
 	std::string code = isValidMove(src, dst);
 
-	if (code == "0")
+	if (code == "0" || code == "1")
 	{
 		delete this->_board[dst.number()][dst.letter()];
 		this->_board[dst.number()][dst.letter()] = this->_board[src.number()][src.letter()];
 		this->_board[src.number()][src.letter()] = nullptr;
 		this->_board[dst.number()][dst.letter()]->position() = dst;
-
 		this->_whitesTurn = !this->_whitesTurn;
+
+		if (code == "1")
+		{
+			if (this->_whitesTurn)
+			{
+				((King*)(this->_Bking))->inCheck() = true;
+			}
+			else
+			{
+				((King*)(this->_Wking))->inCheck() = true;
+			}
+		}
 	}
 
-	if (code == "1")
-	{
-		if (this->_whitesTurn)
-		{
-			((King*)(this->_Bking))->inCheck() = true;
-		}
-		else
-		{
-			((King*)(this->_Wking))->inCheck() = true;
-		}
-		this->_whitesTurn = !this->_whitesTurn;
-	}
 
 	return code;
+}
+
+std::string Board::graphicMove(const std::string& move)
+{
+	unsigned int letter1 = move[0];
+	unsigned int number1 = move[1];
+	unsigned int letter2 = move[2];
+	unsigned int number2 = move[3];
+
+	std::cout << letter1 << " " << number1 << " " << letter2 << " " << number2 << " " << std::endl;
+	letter1 -= 'a';		
+	letter2 -= 'a';
+	--number1 -= '0';
+	--number2 -= '0';
+	
+	std::cout << letter1 << " " << number1 << " " << letter2 << " " << number2 << " " << std::endl;
+
+	return this->move(Position(number1, letter1), Position(number2, letter2));
 }

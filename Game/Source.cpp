@@ -11,6 +11,7 @@ in order to read and write information from and to the Backend
 #include <string.h>
 #include <thread>
 #include <chrono>
+#include "Board.h"
 
 using std::cout;
 using std::endl;
@@ -21,7 +22,7 @@ void main()
 {
 	srand(time_t(NULL));
 
-	
+	Board game;
 	Pipe p;
 	bool isConnect = p.connect();
 	
@@ -48,9 +49,8 @@ void main()
 
 	char msgToGraphics[1024];
 	// msgToGraphics should contain the board string accord the protocol
-	// YOUR CODE
-
-	strcpy_s(msgToGraphics, "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0"); // just example...
+	
+	strcpy_s(msgToGraphics, game.ToString().c_str());
 	
 	p.sendMessageToGraphics(msgToGraphics);   // send the board string
 
@@ -62,13 +62,13 @@ void main()
 		// should handle the string the sent from graphics
 		// according the protocol. Ex: e2e4           (move e2 to e4)
 		
-		// YOUR CODE
-		strcpy_s(msgToGraphics, "YOUR CODE"); // msgToGraphics should contain the result of the operation
+		
+		strcpy_s(msgToGraphics, game.graphicMove(msgFromGraphics).c_str()); // msgToGraphics should contain the result of the operation	
 
 		/******* JUST FOR EREZ DEBUGGING ******/
-		int r = rand() % 10; // just for debugging......
-		msgToGraphics[0] = (char)(1 + '0');
-		msgToGraphics[1] = 0;
+		//int r = rand() % 10; // just for debugging......
+		//msgToGraphics[0] = (char)(1 + '0');
+		//msgToGraphics[1] = 0;
 		/******* JUST FOR EREZ DEBUGGING ******/
 
 
