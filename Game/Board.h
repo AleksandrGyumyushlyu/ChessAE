@@ -19,7 +19,9 @@ public:
 	bool canPawnCapture(const Position& src, const Position& dst) const;
 	bool canPawnMove(const Position& src, const Position& dst) const;
 	bool isAttacked(const Position& pos) const;
-	bool willCheckKing(const Position& src, const Position& dst, bool whiteKing);
+	bool willCheckKing(const Position& src, const Position& dst, bool whiteKingAttacked);
+	bool isMate(const Position& src, const Position& dst, bool whiteKingAttacked);
+	bool hasAnyLegalMove(bool whiteKingAttacked);
 
 	std::string isValidMove(const Position& src, const Position& dst);
 	std::string graphicMove(const std::string& move);

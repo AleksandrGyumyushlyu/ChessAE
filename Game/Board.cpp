@@ -142,6 +142,10 @@ std::string Board::isValidMove(const Position& src, const Position& dst)
 	{
 		return "4";
 	}
+	if (this->isMate(src, dst, !this->_whitesTurn))
+	{
+		return "8";
+	}
 	if (this->willCheckKing(src, dst, !this->_whitesTurn))
 	{
 		return "1";
@@ -296,11 +300,112 @@ bool Board::willCheckKing(const Position& src, const Position& dst, bool whiteKi
 	return inCheck;
 }
 
+bool Board::hasAnyLegalMove(bool whiteKingAttacked)
+{
+	for (int r1 = 0; r1 < BOARD_LEN; ++r1)
+	{
+		for (int c1 = 0; c1 < BOARD_LEN; ++c1)
+		{
+			ChessPiece* piece = this->_board[r1][c1];
+			if (piece == nullptr)
+			{
+				continue;
+			}
+			bool isWhitePiece = std::isupper(static_cast<unsigned char>(piece->name()[0])) != 0;
+			if (isWhitePiece != whiteKingAttacked)
+			{
+				continue;
+			}
+
+			Position from(r1, c1);
+			for (int r2 = 0; r2 < BOARD_LEN; ++r2)
+			{
+				for (int c2 = 0; c2 < BOARD_LEN; ++c2)
+				{
+					if (r1 == r2 && c1 == c2)
+					{
+						continue;
+					}
+					Position to(r2, c2);
+
+					ChessPiece* target = this->_board[r2][c2];
+					if (target != nullptr)
+					{
+						bool targetIsWhite = std::isupper((target->name()[0])) != 0;
+						if (targetIsWhite == whiteKingAttacked)
+						{
+							continue;
+						}
+					}
+
+					if (!piece->isValidMove(to) || !this->isPathClear(from, to))
+					{
+						continue;
+					}
+
+					if (std::tolower((piece->name()[0])) == 'p')
+					{
+						bool ok = (target != nullptr)
+							? this->canPawnCapture(from, to)
+							: this->canPawnMove(from, to);
+						if (!ok)
+						{
+							continue;
+						}
+					}
+
+					if (!willCheckKing(from, to, whiteKingAttacked))
+					{
+						return true;
+					}
+
+					if (!willCheckKing(from, to, whiteKingAttacked))
+					{
+						return true;
+					}
+				}
+			}
+		}
+	}
+	return false;
+}
+
+bool Board::isMate(const Position& src, const Position& dst, bool whiteKingAttacked)
+{
+	ChessPiece* movedPiece = _board[src.number()][src.letter()];
+	if (movedPiece == nullptr)
+	{
+		return false;
+	}
+	ChessPiece* captured = _board[dst.number()][dst.letter()];
+	Position oldPos = movedPiece->position();
+
+	_board[dst.number()][dst.letter()] = movedPiece;
+	_board[src.number()][src.letter()] = nullptr;
+	movedPiece->position() = dst;
+
+	bool kingInCheck = whiteKingAttacked
+		? isAttacked(_Wking->position())
+		: isAttacked(_Bking->position());
+
+	bool mate = false;
+	if (kingInCheck)
+	{
+		mate = !hasAnyLegalMove(whiteKingAttacked);
+	}
+
+	movedPiece->position() = oldPos;
+	_board[src.number()][src.letter()] = movedPiece;
+	_board[dst.number()][dst.letter()] = captured;
+
+	return mate;
+}
+
 std::string Board::move(const Position& src, const Position& dst)
 {
 	std::string code = isValidMove(src, dst);
 
-	if (code == "0" || code == "1")
+	if (code == "0" || code == "1" || code == "8")
 	{
 		delete this->_board[dst.number()][dst.letter()];
 		this->_board[dst.number()][dst.letter()] = this->_board[src.number()][src.letter()];
@@ -322,6 +427,17 @@ std::string Board::move(const Position& src, const Position& dst)
 			else
 			{
 				((King*)(this->_Wking))->inCheck() = true;
+			}
+		}
+		else
+		{
+			if (this->_whitesTurn)
+			{
+				((King*)(this->_Bking))->inCheck() = false;
+			}
+			else
+			{
+				((King*)(this->_Wking))->inCheck() = false;
 			}
 		}
 	}
